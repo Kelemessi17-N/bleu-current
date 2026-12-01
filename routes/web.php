@@ -7,6 +7,10 @@ Route::get('/', function () {
     return view('welcome');
 });
 
+// this is pure for the  demo, will be added to middleware auth afterwards.
+Route::get('/personal', function () {return view('personal');});
+Route::get('/business', function () {return view('business');});
+
 Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
