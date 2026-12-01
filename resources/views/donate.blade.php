@@ -70,7 +70,7 @@
             </aside>
         </div>
 
-        <form action="#" method="post" class="lg:col-span-6">
+        <form id="donation-form" action="#" method="post" class="lg:col-span-6">
             <h2 class="text-xl font-extrabold text-[#062333]">Choose your donation</h2>
             <p class="mt-1 text-xs text-slate-500">Select an amount and how often you would like to give.</p>
 
@@ -79,55 +79,88 @@
                 class="mt-5 flex items-center rounded-xl border border-[#062333] bg-white px-4 py-3 shadow-sm focus-within:ring-2 focus-within:ring-[#00C4DF]">
                 <label for="donation-amount" class="sr-only">Amount (€)</label>
                 <span class="text-lg font-bold text-[#00A8C6]">€</span>
-                <input type="number" id="donation-amount" name="amount" value="50" min="1" required
-                       class="ml-2 w-full bg-transparent text-2xl font-extrabold text-[#062333] focus:outline-none">
+                <input
+                    type="number"
+                    id="donation-amount"
+                    name="amount"
+                    value="50"
+                    min="1"
+                    required
+                    class="ml-2 w-full bg-transparent text-2xl font-extrabold text-[#062333] focus:outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                >
 
-                <label for="donation-frequency" class="sr-only">Frequency</label>
-                <select id="donation-frequency" name="frequency"
-                        class="border-l border-slate-200 bg-transparent pl-4 pr-2 text-xs font-semibold text-[#062333] focus:outline-none">
-                    <option value="one-time">One-time</option>
-                    <option value="weekly">Weekly</option>
-                    <option value="monthly" selected>Monthly</option>
-                    <option value="yearly">Yearly</option>
-                </select>
+                <div class="relative flex items-center border-l border-slate-200 pl-4">
+                    <label for="donation-frequency" class="sr-only">Frequency</label>
+                    <select
+                        id="donation-frequency"
+                        name="frequency"
+                        class="cursor-pointer appearance-none bg-transparent pr-6 text-xs font-bold text-[#062333] focus:outline-none"
+                    >
+                        <option value="one-time">One-time</option>
+                        <option value="weekly">Weekly</option>
+                        <option value="monthly" selected>Monthly</option>
+                        <option value="yearly">Yearly</option>
+                    </select>
+                    <svg class="pointer-events-none absolute right-0 h-4 w-4 text-[#062333]" fill="none"
+                         viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                    </svg>
+                </div>
             </div>
 
-            <!-- Preset Buttons -->
+            <!-- Preset Amount Pills (peer + sr-only pattern) -->
             <fieldset class="mt-4 grid grid-cols-4 gap-2.5">
                 <legend class="sr-only">Preset amounts</legend>
-                <button type="button" data-amount="25"
-                        class="rounded-full border border-slate-200 bg-white py-3 text-xs font-bold text-[#062333] transition hover:border-[#00C4DF]">
-                    €25
-                </button>
-                <button type="button" data-amount="50"
-                        class="relative rounded-full bg-[#00C4DF] py-3 text-xs font-extrabold text-[#062333] shadow-sm transition hover:bg-[#00b2cc]">
+
+                <label class="cursor-pointer">
+                    <input type="radio" name="preset_amount" value="25" class="peer sr-only">
+                    <span
+                        class="block rounded-full border border-slate-200 bg-white py-3 text-center text-xs font-bold text-[#062333] transition-colors hover:border-[#00C4DF] peer-checked:border-[#00C4DF] peer-checked:bg-[#00C4DF] peer-checked:font-extrabold peer-checked:shadow-sm">
+                        €25
+                    </span>
+                </label>
+
+                <label class="relative cursor-pointer">
+                    <input type="radio" name="preset_amount" value="50" class="peer sr-only" checked>
+                    <span
+                        class="block rounded-full border border-slate-200 bg-white py-3 text-center text-xs font-bold text-[#062333] transition-colors hover:border-[#00C4DF] peer-checked:border-[#00C4DF] peer-checked:bg-[#00C4DF] peer-checked:font-extrabold peer-checked:shadow-sm">
+                        €50
+                    </span>
                     <small
-                        class="absolute -top-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#062333] px-2 py-0.5 text-[8px] font-bold uppercase tracking-wider text-white">
+                        class="pointer-events-none absolute -top-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#062333] px-2 py-0.5 text-[8px] font-bold uppercase tracking-wider text-white">
                         Most Popular
                     </small>
-                    €50
-                </button>
-                <button type="button" data-amount="75"
-                        class="rounded-full border border-slate-200 bg-white py-3 text-xs font-bold text-[#062333] transition hover:border-[#00C4DF]">
-                    €75
-                </button>
-                <button type="button" data-amount="100"
-                        class="rounded-full border border-slate-200 bg-white py-3 text-xs font-bold text-[#062333] transition hover:border-[#00C4DF]">
-                    €100
-                </button>
+                </label>
+
+                <label class="cursor-pointer">
+                    <input type="radio" name="preset_amount" value="75" class="peer sr-only">
+                    <span
+                        class="block rounded-full border border-slate-200 bg-white py-3 text-center text-xs font-bold text-[#062333] transition-colors hover:border-[#00C4DF] peer-checked:border-[#00C4DF] peer-checked:bg-[#00C4DF] peer-checked:font-extrabold peer-checked:shadow-sm">
+                        €75
+                    </span>
+                </label>
+
+                <label class="cursor-pointer">
+                    <input type="radio" name="preset_amount" value="100" class="peer sr-only">
+                    <span
+                        class="block rounded-full border border-slate-200 bg-white py-3 text-center text-xs font-bold text-[#062333] transition-colors hover:border-[#00C4DF] peer-checked:border-[#00C4DF] peer-checked:bg-[#00C4DF] peer-checked:font-extrabold peer-checked:shadow-sm">
+                        €100
+                    </span>
+                </label>
             </fieldset>
 
             <p class="mt-5 flex items-start gap-2 text-xs leading-relaxed text-[#008CA3]">
                 <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#00C4DF]"></span>
-                €50 can help fund collection, research, and responsible plastic processing.
+                <span id="impact-description">€50 can help fund collection, research, and responsible plastic processing.</span>
             </p>
 
             <label class="mt-4 flex cursor-pointer items-start gap-2.5 text-xs text-slate-600">
                 <input type="checkbox" name="agree_terms" required
                        class="mt-0.5 h-3.5 w-3.5 rounded border-slate-300 text-[#00C4DF] focus:ring-[#00C4DF]">
                 <span>
-                    I agree to the <a href="#terms"
-                                      class="text-[#00A8C6] underline hover:text-[#062333]">donation terms</a> and understand this is a monthly contribution.
+                    I agree to the <a
+                        class="text-[#00A8C6] underline hover:text-[#062333]">donation terms</a> and understand this is a <span
+                        id="terms-frequency">monthly</span> contribution.
                 </span>
             </label>
 
@@ -135,10 +168,14 @@
                     class="mt-6 flex w-full items-center justify-between rounded-full bg-[#00C4DF] px-7 py-4 text-sm font-extrabold text-[#062333] shadow-sm transition hover:bg-[#00b2cc]">
                 <span>Donate</span>
                 <span class="flex items-center gap-2 text-xs font-semibold">
-                    <span class="uppercase tracking-wider opacity-80">€50 / month</span>
+                    <span id="submit-summary" class="uppercase tracking-wider opacity-80">€50 / month</span>
                     <span class="text-base">&rarr;</span>
                 </span>
             </button>
+
+            <!-- Confirmation Message -->
+            <p id="form-feedback" role="status"
+               class="mt-4 hidden rounded-xl bg-[#062333] px-4 py-3 text-xs font-medium text-white"></p>
         </form>
     </section>
 
@@ -165,7 +202,8 @@
                         Funds a crew for a day of collecting plastic waste from a vulnerable coastline.
                     </p>
                 </div>
-                <a href="#take-action" class="mt-6 inline-block text-xs font-bold text-[#00A8C6] hover:text-[#062333]">
+                <a href="#take-action" data-choose-amount="25"
+                   class="mt-6 inline-block text-xs font-bold text-[#00A8C6] hover:text-[#062333]">
                     Choose €25 &rarr;
                 </a>
             </article>
@@ -179,7 +217,8 @@
                         Supports the monitoring that shows where plastic enters the ocean and how to stop it.
                     </p>
                 </div>
-                <a href="#take-action" class="mt-6 inline-block text-xs font-bold text-[#00A8C6] hover:text-[#062333]">
+                <a href="#take-action" data-choose-amount="50"
+                   class="mt-6 inline-block text-xs font-bold text-[#00A8C6] hover:text-[#062333]">
                     Choose €50 &rarr;
                 </a>
             </article>
@@ -193,7 +232,8 @@
                         Helps run interceptors that catch plastic in rivers before it reaches the sea.
                     </p>
                 </div>
-                <a href="#take-action" class="mt-6 inline-block text-xs font-bold text-[#00A8C6] hover:text-[#062333]">
+                <a href="#take-action" data-choose-amount="75"
+                   class="mt-6 inline-block text-xs font-bold text-[#00A8C6] hover:text-[#062333]">
                     Choose €75 &rarr;
                 </a>
             </article>
@@ -207,7 +247,8 @@
                         Pays for sorting and recycling so recovered plastic gets a second life.
                     </p>
                 </div>
-                <a href="#take-action" class="mt-6 inline-block text-xs font-bold text-[#00A8C6] hover:text-[#062333]">
+                <a href="#take-action" data-choose-amount="100"
+                   class="mt-6 inline-block text-xs font-bold text-[#00A8C6] hover:text-[#062333]">
                     Choose €100 &rarr;
                 </a>
             </article>
@@ -302,6 +343,89 @@
     </section>
 
 </main>
+
+<script>
+    const form = document.getElementById('donation-form');
+    const amountInput = document.getElementById('donation-amount');
+    const frequencySelect = document.getElementById('donation-frequency');
+    const presetRadios = document.querySelectorAll('input[name="preset_amount"]');
+    const impactDescription = document.getElementById('impact-description');
+    const termsFrequency = document.getElementById('terms-frequency');
+    const submitSummary = document.getElementById('submit-summary');
+    const formFeedback = document.getElementById('form-feedback');
+
+    const impactNotes = {
+        '25': '€25 funds a crew for a day of collecting plastic waste from a vulnerable coastline.',
+        '50': '€50 can help fund collection, research, and responsible plastic processing.',
+        '75': '€75 helps run interceptors that catch plastic in rivers before it reaches the sea.',
+        '100': '€100 pays for sorting and recycling so recovered plastic gets a second life.'
+    };
+
+    const frequencyLabels = {
+        'one-time': 'one-time',
+        'weekly': 'week',
+        'monthly': 'month',
+        'yearly': 'year'
+    };
+
+    function syncFormUI(amountValue) {
+        const cleanAmount = Math.max(1, Number(amountValue) || 0);
+        const freq = frequencySelect.value;
+
+
+        presetRadios.forEach((radio) => {
+            radio.checked = Number(radio.value) === cleanAmount;
+        });
+
+
+        impactDescription.textContent = impactNotes[String(cleanAmount)]
+            || `€${cleanAmount} can help fund collection, research, and responsible plastic processing.`;
+
+        termsFrequency.textContent = freq;
+        submitSummary.textContent = freq === 'one-time'
+            ? `€${cleanAmount} once`
+            : `€${cleanAmount} / ${frequencyLabels[freq]}`;
+    }
+
+    //makes the button color on select
+    presetRadios.forEach((radio) => {
+        radio.addEventListener('change', () => {
+            if (radio.checked) {
+                amountInput.value = radio.value;
+                syncFormUI(radio.value);
+            }
+        });
+    });
+
+    // Typing a custom amount updates the values
+    amountInput.addEventListener('input', () => {
+        syncFormUI(amountInput.value);
+    });
+
+
+    frequencySelect.addEventListener('change', () => {
+        syncFormUI(amountInput.value);
+    });
+
+
+    document.querySelectorAll('[data-choose-amount]').forEach((link) => {
+        link.addEventListener('click', () => {
+            const chosen = link.dataset.chooseAmount;
+            amountInput.value = chosen;
+            syncFormUI(chosen);
+        });
+    });
+
+
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const amount = amountInput.value;
+        const frequency = frequencySelect.options[frequencySelect.selectedIndex].text.toLowerCase();
+
+        formFeedback.textContent = `Thank you! Your €${amount} (${frequency}) donation is ready for checkout.`;
+        formFeedback.classList.remove('hidden');
+    });
+</script>
 
 </body>
 </html>
