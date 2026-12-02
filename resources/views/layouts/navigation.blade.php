@@ -32,13 +32,11 @@
             <!-- Right Navigation Actions -->
             <div class="hidden sm:flex items-center space-x-4">
 
-                <!-- Help Clean the Ocean -->
                 <a href="{{ route('Help-clean-the-ocean') }}"
                    class="inline-flex items-center px-5 py-2 rounded-full bg-[#75c3ff] text-white text-sm font-semibold hover:bg-[#5bb5fa] transition duration-200">
                     {{ __('Help clean the ocean') }}
                 </a>
 
-                <!-- Login -->
                 <a href="{{ route('login') }}"
                    class="inline-flex items-center px-5 py-2 rounded-full bg-[#75c3ff] text-white text-sm font-semibold hover:bg-[#5bb5fa] transition duration-200">
                     {{ __('Login') }}
@@ -71,53 +69,53 @@
             </div>
 
         </div>
-    </div>
 
-    <div class="max-w-7xl mx-auto border-t border-gray-200 mt-8 pt-5">
+        <!-- Responsive Navigation Menu -->
+        <div :class="{'block': open, 'hidden': !open}"
+             class="hidden sm:hidden bg-white border-t border-gray-200">
 
-    <!-- Responsive Navigation Menu -->
-    <div :class="{'block': open, 'hidden': !open}"
-         class="hidden sm:hidden bg-white border-t border-gray-200">
+            <div class="pt-3 pb-3 space-y-1">
 
-        <div class="pt-3 pb-3 space-y-1">
+                <x-responsive-nav-link :href="route('Home')" :active="request()->routeIs('Home')">
+                    {{ __('Home') }}
+                </x-responsive-nav-link>
 
-            <x-responsive-nav-link :href="route('Home')" :active="request()->routeIs('Home')">
-                {{ __('Home') }}
-            </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('Mission')" :active="request()->routeIs('Mission')">
+                    {{ __('Mission') }}
+                </x-responsive-nav-link>
 
-            <x-responsive-nav-link :href="route('Mission')" :active="request()->routeIs('Mission')">
-                {{ __('Mission') }}
-            </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('About-Us')" :active="request()->routeIs('About-Us')">
+                    {{ __('About Us') }}
+                </x-responsive-nav-link>
 
-            <x-responsive-nav-link :href="route('About-Us')" :active="request()->routeIs('About-Us')">
-                {{ __('About Us') }}
-            </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('Rankings')" :active="request()->routeIs('Rankings')">
+                    {{ __('Rankings') }}
+                </x-responsive-nav-link>
 
-            <x-responsive-nav-link :href="route('Rankings')" :active="request()->routeIs('Rankings')">
-                {{ __('Rankings') }}
-            </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('Donate')" :active="request()->routeIs('Donate')">
+                    {{ __('Donate') }}
+                </x-responsive-nav-link>
 
-            <x-responsive-nav-link :href="route('Donate')" :active="request()->routeIs('Donate')">
-                {{ __('Donate') }}
-            </x-responsive-nav-link>
+                <div class="px-4 py-2">
+                    <a href="{{ route('Help-clean-the-ocean') }}"
+                       class="inline-flex items-center px-5 py-2 rounded-full bg-[#01cbe1] text-white text-sm font-semibold hover:bg-[#5bb5fa] transition">
+                        {{ __('Help clean the ocean') }}
+                    </a>
+                </div>
 
-            <!-- Help Clean the Ocean -->
-            <div class="px-4 py-2">
-                <a href="{{ route('Help-clean-the-ocean') }}"
-                   class="inline-flex items-center px-5 py-2 rounded-full bg-[#01cbe1] text-white text-sm font-semibold hover:bg-[#5bb5fa] transition">
-                    {{ __('Help clean the ocean') }}
-                </a>
+                <div class="px-4 py-2">
+                    <a href="{{ route('login') }}"
+                       class="inline-flex items-center px-5 py-2 rounded-full bg-[#01cbe1] text-white text-sm font-semibold hover:bg-[#5bb5fa] transition">
+                        {{ __('Login') }}
+                    </a>
+                </div>
+
             </div>
-
-            <!-- Login -->
-            <div class="px-4 py-2">
-                <a href="{{ route('login') }}"
-                   class="inline-flex items-center px-5 py-2 rounded-full bg-[#01cbe1] text-white text-sm font-semibold hover:bg-[#5bb5fa] transition">
-                    {{ __('Login') }}
-                </a>
-            </div>
-
         </div>
+
+        <!-- Divider -->
+        <div class="border-t border-gray-200"></div>
+
     </div>
 
 </nav>
