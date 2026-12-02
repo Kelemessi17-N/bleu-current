@@ -2,30 +2,43 @@
 <nav x-data="{ open: false }" class="bg-white">
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
         <div class="flex justify-between items-center h-16">
 
-            <!-- Left Navigation Links -->
-            <div class="flex items-center space-x-8">
+            <!-- Logo + Navigation Links -->
+            <div class="flex items-center gap-6">
 
-                <x-nav-link :href="route('Home')" :active="request()->routeIs('Home')">
-                    {{ __('Home') }}
-                </x-nav-link>
+                <!-- Logo -->
+                <a href="{{ route('Home') }}" class="flex items-center">
+                    <img src="{{ asset('images/blue-current-logo.png') }}"
+                         alt="Blue Current"
+                         class="h-12 w-auto">
+                </a>
 
-                <x-nav-link :href="route('Mission')" :active="request()->routeIs('Mission')">
-                    {{ __('Mission') }}
-                </x-nav-link>
+                <!-- Navigation Links -->
+                <div class="hidden sm:flex items-center space-x-3">
 
-                <x-nav-link :href="route('About-Us')" :active="request()->routeIs('About-Us')">
-                    {{ __('About Us') }}
-                </x-nav-link>
+                    <x-nav-link :href="route('Home')" :active="request()->routeIs('Home')">
+                        {{ __('Home') }}
+                    </x-nav-link>
 
-                <x-nav-link :href="route('Rankings')" :active="request()->routeIs('Rankings')">
-                    {{ __('Rankings') }}
-                </x-nav-link>
+                    <x-nav-link :href="route('Mission')" :active="request()->routeIs('Mission')">
+                        {{ __('Mission') }}
+                    </x-nav-link>
 
-                <x-nav-link :href="route('Donate')" :active="request()->routeIs('Donate')">
-                    {{ __('Donate') }}
-                </x-nav-link>
+                    <x-nav-link :href="route('About-Us')" :active="request()->routeIs('About-Us')">
+                        {{ __('About Us') }}
+                    </x-nav-link>
+
+                    <x-nav-link :href="route('Rankings')" :active="request()->routeIs('Rankings')">
+                        {{ __('Rankings') }}
+                    </x-nav-link>
+
+                    <x-nav-link :href="route('Donate')" :active="request()->routeIs('Donate')">
+                        {{ __('Donate') }}
+                    </x-nav-link>
+
+                </div>
 
             </div>
 

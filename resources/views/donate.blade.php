@@ -1,5 +1,5 @@
 <x-app-layout>
-    <div class="min-h-screen bg-gray-900 text-white flex items-center justify-center">
-        <h1 class="text-5xl font-bold">Welcome to Bleu</h1>
+    <div class="min-h-screen  color: var(--navy); flex items-center justify-center">
+        <h1 class="text-5xl font-bold">Welcome to Donate</h1>
     </div>
 </x-app-layout>
