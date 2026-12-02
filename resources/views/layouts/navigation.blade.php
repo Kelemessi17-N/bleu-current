@@ -9,7 +9,7 @@
             <div class="flex items-center gap-6">
 
                 <!-- Logo -->
-                <a href="{{ route('Home') }}" class="flex items-center">
+                <a href="#" class="flex items-center">
                     <img src="{{ asset('images/blue-current-logo.png') }}"
                          alt="Blue Current"
                          class="h-12 w-auto">
@@ -18,19 +18,19 @@
                 <!-- Navigation Links -->
                 <div class="hidden sm:flex items-center space-x-3">
 
-                    <x-nav-link :href="route('Home')" :active="request()->routeIs('Home')">
+                    <x-nav-link href="#" :active="false">
                         {{ __('Home') }}
                     </x-nav-link>
 
-                    <x-nav-link :href="route('Mission')" :active="request()->routeIs('Mission')">
+                    <x-nav-link href="#" :active="false">
                         {{ __('Mission') }}
                     </x-nav-link>
 
-                    <x-nav-link :href="route('About-Us')" :active="request()->routeIs('About-Us')">
+                    <x-nav-link href="#" :active="false">
                         {{ __('About Us') }}
                     </x-nav-link>
 
-                    <x-nav-link :href="route('Rankings')" :active="request()->routeIs('Rankings')">
+                    <x-nav-link href="#" :active="false">
                         {{ __('Rankings') }}
                     </x-nav-link>
 
@@ -45,12 +45,12 @@
             <!-- Right Navigation Actions -->
             <div class="hidden sm:flex items-center space-x-4">
 
-                <a href="{{ route('Help-clean-the-ocean') }}"
+                <a href="#"
                    class="inline-flex items-center px-5 py-2 rounded-full bg-[#75c3ff] text-white text-sm font-semibold hover:bg-[#5bb5fa] transition duration-200">
                     {{ __('Help clean the ocean') }}
                 </a>
 
-                <a href="{{ route('login') }}"
+                <a href="#"
                    class="inline-flex items-center px-5 py-2 rounded-full bg-[#75c3ff] text-white text-sm font-semibold hover:bg-[#5bb5fa] transition duration-200">
                     {{ __('Login') }}
                 </a>
@@ -89,19 +89,19 @@
 
             <div class="pt-3 pb-3 space-y-1">
 
-                <x-responsive-nav-link :href="route('Home')" :active="request()->routeIs('Home')">
+                <x-responsive-nav-link href="#" :active="false">
                     {{ __('Home') }}
                 </x-responsive-nav-link>
 
-                <x-responsive-nav-link :href="route('Mission')" :active="request()->routeIs('Mission')">
+                <x-responsive-nav-link href="#" :active="false">
                     {{ __('Mission') }}
                 </x-responsive-nav-link>
 
-                <x-responsive-nav-link :href="route('About-Us')" :active="request()->routeIs('About-Us')">
+                <x-responsive-nav-link href="#" :active="false">
                     {{ __('About Us') }}
                 </x-responsive-nav-link>
 
-                <x-responsive-nav-link :href="route('Rankings')" :active="request()->routeIs('Rankings')">
+                <x-responsive-nav-link href="#" :active="false">
                     {{ __('Rankings') }}
                 </x-responsive-nav-link>
 
@@ -110,14 +110,14 @@
                 </x-responsive-nav-link>
 
                 <div class="px-4 py-2">
-                    <a href="{{ route('Help-clean-the-ocean') }}"
+                    <a href="#"
                        class="inline-flex items-center px-5 py-2 rounded-full bg-[#01cbe1] text-white text-sm font-semibold hover:bg-[#5bb5fa] transition">
                         {{ __('Help clean the ocean') }}
                     </a>
                 </div>
 
                 <div class="px-4 py-2">
-                    <a href="{{ route('login') }}"
+                    <a href="#"
                        class="inline-flex items-center px-5 py-2 rounded-full bg-[#01cbe1] text-white text-sm font-semibold hover:bg-[#5bb5fa] transition">
                         {{ __('Login') }}
                     </a>
