@@ -1,6 +1,6 @@
-
 <?php
 
+use App\Http\Controllers\DonationController;
 use App\Http\Controllers\ProfileController;
 
 use Illuminate\Support\Facades\Route;
@@ -12,7 +12,6 @@ Route::get('/', function () {
     return view('donate');
 
 })->name('Home');
-
 // Our Mission
 
 Route::get('/ourMission', function () {
@@ -23,11 +22,9 @@ Route::get('/ourMission', function () {
 
 // Donate
 
-Route::get('/donate', function () {
+Route::get('/donate', [DonationController::class, 'index'])->name('donations.index');
+Route::post('/donate', [DonationController::class, 'store'])->name('donations.store');
 
-    return view('donate');
-
-})->name('Donate');
 
 // Profile routes
 

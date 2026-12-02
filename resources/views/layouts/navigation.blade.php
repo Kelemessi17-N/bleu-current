@@ -1,4 +1,3 @@
-
 <nav x-data="{ open: false }" class="bg-white">
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -35,7 +34,7 @@
                         {{ __('Rankings') }}
                     </x-nav-link>
 
-                    <x-nav-link :href="route('Donate')" :active="request()->routeIs('Donate')">
+                    <x-nav-link :href="route('donations.index')" :active="request()->routeIs('donations.index')">
 
                         {{ __('Donate') }}
                     </x-nav-link>
@@ -79,7 +78,7 @@
 
                               stroke-width="2"
 
-                              d="M4 6h16M4 12h16M4 18h16" />
+                              d="M4 6h16M4 12h16M4 18h16"/>
 
                         <path :class="{'hidden': !open, 'inline-flex': open}"
 
@@ -91,7 +90,7 @@
 
                               stroke-width="2"
 
-                              d="M6 18L18 6M6 6l12 12" />
+                              d="M6 18L18 6M6 6l12 12"/>
                     </svg>
 
                 </button>
@@ -126,7 +125,7 @@
                     {{ __('Rankings') }}
                 </x-responsive-nav-link>
 
-                <x-responsive-nav-link :href="route('Donate')" :active="request()->routeIs('Donate')">
+                <x-responsive-nav-link :href="route('donations.index')" :active="request()->routeIs('donations.index')">
 
                     {{ __('Donate') }}
                 </x-responsive-nav-link>
