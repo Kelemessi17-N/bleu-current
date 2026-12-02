@@ -11,47 +11,52 @@
                 <!-- Logo -->
                 <a href="#" class="flex items-center">
                     <img src="{{ asset('images/blue-current-logo.png') }}"
+
                          alt="Blue Current"
+
                          class="h-12 w-auto">
                 </a>
 
-                <!-- Navigation Links -->
+                <!-- Desktop Navigation -->
                 <div class="hidden sm:flex items-center space-x-3">
 
                     <x-nav-link href="#" :active="false">
+
                         {{ __('Home') }}
                     </x-nav-link>
 
-                    <x-nav-link href="#" :active="false">
-                        {{ __('Mission') }}
+                    <x-nav-link :href="route('ourMission')" :active="request()->routeIs('ourMission')">
+
+                        {{ __('Our Mission') }}
                     </x-nav-link>
 
                     <x-nav-link href="#" :active="false">
-                        {{ __('About Us') }}
-                    </x-nav-link>
 
-                    <x-nav-link href="#" :active="false">
                         {{ __('Rankings') }}
                     </x-nav-link>
 
                     <x-nav-link :href="route('Donate')" :active="request()->routeIs('Donate')">
+
                         {{ __('Donate') }}
                     </x-nav-link>
 
                 </div>
-
             </div>
 
             <!-- Right Navigation Actions -->
             <div class="hidden sm:flex items-center space-x-4">
 
                 <a href="#"
-                   class="inline-flex items-center px-5 py-2 rounded-full bg-[#75c3ff] text-white text-sm font-semibold hover:bg-[#5bb5fa] transition duration-200">
+
+                   class="inline-flex items-center px-5 py-2 rounded-full bg-[#01CBE1] text-white text-sm font-semibold hover:bg-[#5bb5fa] transition duration-200">
+
                     {{ __('Help clean the ocean') }}
                 </a>
 
                 <a href="#"
-                   class="inline-flex items-center px-5 py-2 rounded-full bg-[#75c3ff] text-white text-sm font-semibold hover:bg-[#5bb5fa] transition duration-200">
+
+                   class="inline-flex items-center px-5 py-2 rounded-full bg-[#01CBE1] text-white text-sm font-semibold hover:bg-[#5bb5fa] transition duration-200">
+
                     {{ __('Login') }}
                 </a>
 
@@ -60,21 +65,32 @@
             <!-- Hamburger -->
             <div class="sm:hidden flex items-center">
                 <button @click="open = ! open"
+
                         class="p-2 rounded-md text-gray-500 hover:bg-gray-100 transition">
 
                     <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
                         <path :class="{'hidden': open, 'inline-flex': !open}"
+
                               class="inline-flex"
+
                               stroke-linecap="round"
+
                               stroke-linejoin="round"
+
                               stroke-width="2"
+
                               d="M4 6h16M4 12h16M4 18h16" />
 
                         <path :class="{'hidden': !open, 'inline-flex': open}"
+
                               class="hidden"
+
                               stroke-linecap="round"
+
                               stroke-linejoin="round"
+
                               stroke-width="2"
+
                               d="M6 18L18 6M6 6l12 12" />
                     </svg>
 
@@ -85,40 +101,50 @@
 
         <!-- Responsive Navigation Menu -->
         <div :class="{'block': open, 'hidden': !open}"
+
              class="hidden sm:hidden bg-white border-t border-gray-200">
 
             <div class="pt-3 pb-3 space-y-1">
 
                 <x-responsive-nav-link href="#" :active="false">
+
                     {{ __('Home') }}
                 </x-responsive-nav-link>
 
                 <x-responsive-nav-link href="#" :active="false">
+
                     {{ __('Mission') }}
                 </x-responsive-nav-link>
 
-                <x-responsive-nav-link href="#" :active="false">
-                    {{ __('About Us') }}
+                <x-responsive-nav-link :href="route('ourMission')" :active="request()->routeIs('ourMission')">
+
+                    {{ __('Our Mission') }}
                 </x-responsive-nav-link>
 
                 <x-responsive-nav-link href="#" :active="false">
+
                     {{ __('Rankings') }}
                 </x-responsive-nav-link>
 
                 <x-responsive-nav-link :href="route('Donate')" :active="request()->routeIs('Donate')">
+
                     {{ __('Donate') }}
                 </x-responsive-nav-link>
 
                 <div class="px-4 py-2">
                     <a href="#"
+
                        class="inline-flex items-center px-5 py-2 rounded-full bg-[#01cbe1] text-white text-sm font-semibold hover:bg-[#5bb5fa] transition">
+
                         {{ __('Help clean the ocean') }}
                     </a>
                 </div>
 
                 <div class="px-4 py-2">
                     <a href="#"
+
                        class="inline-flex items-center px-5 py-2 rounded-full bg-[#01cbe1] text-white text-sm font-semibold hover:bg-[#5bb5fa] transition">
+
                         {{ __('Login') }}
                     </a>
                 </div>
@@ -132,3 +158,5 @@
     </div>
 
 </nav>
+
+

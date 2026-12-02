@@ -22,8 +22,8 @@
         <!-- Footer Links -->
         <div class="flex flex-wrap items-center gap-5 text-sm text-gray-700">
 
-            <a href="{{ route('About-Us') }}" class="hover:text-[#01cbe1] transition">
-                About Blue Current
+            <a href="{{ route('ourMission') }}" class="hover:text-[#01cbe1] transition">
+                Our Mission
             </a>
 
             <a href="#" class="hover:text-[#01cbe1] transition">
@@ -53,7 +53,7 @@
             </p>
 
             <p>
-                All amounts in US dollars.
+                All amounts in euros.
             </p>
 
         </div>
