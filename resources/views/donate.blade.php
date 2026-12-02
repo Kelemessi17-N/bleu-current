@@ -325,24 +325,3 @@
         </section>
 
     </div>
-
-    <!-- Bottom CTA Banner -->
-    <section aria-label="Call to action"
-             class="flex flex-col items-start justify-between gap-8 rounded-3xl bg-[#042333] p-8 text-white sm:flex-row sm:items-center md:p-14">
-        <div>
-            <p class="text-[11px] font-bold uppercase tracking-[0.15em] text-[#00C4DF]">Make Your Commitment Count</p>
-            <h2 class="mt-2 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
-                Good for you.<br>Better for our ocean.
-            </h2>
-            <p class="mt-3 text-xs text-slate-300">A shared mission. A lasting impact.</p>
-        </div>
-        <a href="#take-action"
-           class="shrink-0 rounded-full bg-[#00C4DF] px-7 py-3.5 text-xs font-extrabold text-[#042333] transition hover:bg-[#00b2cc]">
-            Donate now &rarr;
-        </a>
-    </section>
-
-</main>
-
-</body>
-</html>

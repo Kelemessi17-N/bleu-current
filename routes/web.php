@@ -1,22 +1,30 @@
 <?php
 
-use App\Http\Controllers\PartnerController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('welcome');
-});
+    return view('donate');
+})->name('Home');
 
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+// About Us
 
+// Rankings
 Route::get('/partner', [PartnerController::class, 'index'])->name('partner.index');
 Route::post('/partner', [PartnerController::class, 'store'])
     ->middleware('throttle:5,1')
     ->name('partner.store');
 
+// Donate
+Route::get('/donate', function () {
+    return view('donate');
+})->name('Donate');
+
+// Help clean the ocean
+
+// Login
+
+// Profile routes
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
@@ -24,4 +32,4 @@ Route::middleware('auth')->group(function () {
 });
 Route::view('/donate', 'donate')->name('donate');
 
-require __DIR__ . '/auth.php';
+require __DIR__.'/auth.php';
