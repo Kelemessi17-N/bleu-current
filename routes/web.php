@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\PartnerController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -14,6 +15,9 @@ Route::get('/dashboard', function () {
 Route::get('/partner', function () {
     return view('partner');
 })->name('partner');
+
+Route::get('/partner', [PartnerController::class, 'index'])->name('partner.index');
+Route::post('/partner', [PartnerController::class, 'store'])->name('partner.store');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
