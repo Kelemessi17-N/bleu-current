@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Donate</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+
+    @vite(['resources/css/app.css', 'resources/js/app.js', 'resources/js/donate.js'])
 </head>
 <body class="bg-white text-[#0A2533] antialiased selection:bg-[#00C4DF] selection:text-[#042333]">
 
@@ -86,7 +87,7 @@
                     value="50"
                     min="1"
                     required
-                    class="ml-2 w-full bg-transparent text-2xl font-extrabold text-[#062333] focus:outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                    class="ml-2 w-full border-0 bg-transparent p-0 text-2xl font-extrabold text-[#062333] focus:outline-none focus:ring-0 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                 >
 
                 <div class="relative flex items-center border-l border-slate-200 pl-4">
@@ -94,7 +95,7 @@
                     <select
                         id="donation-frequency"
                         name="frequency"
-                        class="cursor-pointer appearance-none bg-transparent pr-6 text-xs font-bold text-[#062333] focus:outline-none"
+                        class="cursor-pointer appearance-none border-0 bg-transparent bg-none py-0 pl-0 pr-6 text-xs font-bold text-[#062333] focus:outline-none focus:ring-0"
                     >
                         <option value="one-time">One-time</option>
                         <option value="weekly">Weekly</option>
@@ -107,7 +108,6 @@
                     </svg>
                 </div>
             </div>
-
             <!-- Preset Amount Pills (peer + sr-only pattern) -->
             <fieldset class="mt-4 grid grid-cols-4 gap-2.5">
                 <legend class="sr-only">Preset amounts</legend>
@@ -343,89 +343,6 @@
     </section>
 
 </main>
-
-<script>
-    const form = document.getElementById('donation-form');
-    const amountInput = document.getElementById('donation-amount');
-    const frequencySelect = document.getElementById('donation-frequency');
-    const presetRadios = document.querySelectorAll('input[name="preset_amount"]');
-    const impactDescription = document.getElementById('impact-description');
-    const termsFrequency = document.getElementById('terms-frequency');
-    const submitSummary = document.getElementById('submit-summary');
-    const formFeedback = document.getElementById('form-feedback');
-
-    const impactNotes = {
-        '25': '€25 funds a crew for a day of collecting plastic waste from a vulnerable coastline.',
-        '50': '€50 can help fund collection, research, and responsible plastic processing.',
-        '75': '€75 helps run interceptors that catch plastic in rivers before it reaches the sea.',
-        '100': '€100 pays for sorting and recycling so recovered plastic gets a second life.'
-    };
-
-    const frequencyLabels = {
-        'one-time': 'one-time',
-        'weekly': 'week',
-        'monthly': 'month',
-        'yearly': 'year'
-    };
-
-    function syncFormUI(amountValue) {
-        const cleanAmount = Math.max(1, Number(amountValue) || 0);
-        const freq = frequencySelect.value;
-
-
-        presetRadios.forEach((radio) => {
-            radio.checked = Number(radio.value) === cleanAmount;
-        });
-
-
-        impactDescription.textContent = impactNotes[String(cleanAmount)]
-            || `€${cleanAmount} can help fund collection, research, and responsible plastic processing.`;
-
-        termsFrequency.textContent = freq;
-        submitSummary.textContent = freq === 'one-time'
-            ? `€${cleanAmount} once`
-            : `€${cleanAmount} / ${frequencyLabels[freq]}`;
-    }
-
-    //makes the button color on select
-    presetRadios.forEach((radio) => {
-        radio.addEventListener('change', () => {
-            if (radio.checked) {
-                amountInput.value = radio.value;
-                syncFormUI(radio.value);
-            }
-        });
-    });
-
-    // Typing a custom amount updates the values
-    amountInput.addEventListener('input', () => {
-        syncFormUI(amountInput.value);
-    });
-
-
-    frequencySelect.addEventListener('change', () => {
-        syncFormUI(amountInput.value);
-    });
-
-
-    document.querySelectorAll('[data-choose-amount]').forEach((link) => {
-        link.addEventListener('click', () => {
-            const chosen = link.dataset.chooseAmount;
-            amountInput.value = chosen;
-            syncFormUI(chosen);
-        });
-    });
-
-
-    form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const amount = amountInput.value;
-        const frequency = frequencySelect.options[frequencySelect.selectedIndex].text.toLowerCase();
-
-        formFeedback.textContent = `Thank you! Your €${amount} (${frequency}) donation is ready for checkout.`;
-        formFeedback.classList.remove('hidden');
-    });
-</script>
 
 </body>
 </html>
