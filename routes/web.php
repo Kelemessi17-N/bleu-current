@@ -12,12 +12,10 @@ Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
-Route::get('/partner', function () {
-    return view('partner');
-})->name('partner');
-
 Route::get('/partner', [PartnerController::class, 'index'])->name('partner.index');
-Route::post('/partner', [PartnerController::class, 'store'])->name('partner.store');
+Route::post('/partner', [PartnerController::class, 'store'])
+    ->middleware('throttle:5,1')
+    ->name('partner.store');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
