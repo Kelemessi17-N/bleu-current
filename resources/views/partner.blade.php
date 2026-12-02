@@ -96,6 +96,12 @@
                 </p>
             @endif
 
+            @if ($errors->any())
+                <p role="alert" class="w-full rounded-lg bg-red-50 px-4 py-3 font-semibold text-red-700">
+                    Something isn't right yet. Check the fields marked in red below.
+                </p>
+            @endif
+
             <fieldset class="w-full min-w-0">
                 <legend class="mb-3 text-sm font-bold text-[#002E40]">Pledge amount (USD)</legend>
 

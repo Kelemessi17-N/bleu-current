@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Partner;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
 
 class PartnerController extends Controller
 {
@@ -28,7 +29,7 @@ class PartnerController extends Controller
 
     public function store(Request $request)
     {
-        $validated = $request->validate([
+        $validator = Validator::make($request->all(), [
             'amount' => ['required', 'integer', 'min:1', 'max:10000000'],
             'company' => ['required', 'string', 'max:255'],
             'industry' => ['required', 'string', 'max:255'],
@@ -37,6 +38,15 @@ class PartnerController extends Controller
             'email' => ['required', 'email', 'max:255'],
             'consent' => ['accepted'],
         ]);
+
+        // On errors, go back to the form itself instead of the top of the page.
+        if ($validator->fails()) {
+            return redirect()->to(route('partner.index') . '#pledge')
+                ->withErrors($validator)
+                ->withInput();
+        }
+
+        $validated = $validator->validated();
 
         // Saved without confirmed_at: it only counts once the team confirms the donation.
         Partner::create([
