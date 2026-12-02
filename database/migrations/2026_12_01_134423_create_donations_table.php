@@ -13,13 +13,12 @@ return new class extends Migration {
         Schema::disableForeignKeyConstraints();
 
         Schema::create('donations', function (Blueprint $table) {
-            $table->id()->foreign('users.id');
-            $table->bigInteger('user_id');
-            $table->dateTime('date');
+            $table->id();
+            $table->foreignId('user_id')->nullable()->constrained('users')->nullOnDelete();
+            $table->dateTime('date')->useCurrent();
             $table->integer('amount');
             $table->string('frequency');
-            $table->bigInteger('type_id');
-            $table->foreign('type_id')->references('id')->on('types');
+            $table->foreignId('type_id')->nullable()->constrained('types')->nullOnDelete();
             $table->timestamps();
         });
 
