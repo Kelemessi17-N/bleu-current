@@ -1,32 +1,27 @@
+/* ---------- Fonts (files go in public/fonts/) ---------- */
+@font-face {
+    font-family: "Proxima Nova";
+    src: url("../fonts/proximanova-bold.otf") format("opentype");
+    font-weight: 700;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Proxima Nova";
+    src: url("../fonts/proximanova-extrabold.otf") format("opentype");
+    font-weight: 800;
+    font-display: swap;
+}
+
 /* ---------- Basics ---------- */
-
-/*@font-face {*/
-/*    font-family: "Proxima Nova";*/
-/*    src: url("../fonts/proximanova-bold.otf") format("opentype");*/
-/*    font-weight: 700;*/
-/*    font-display: swap;*/
-/*}*/
-
-/*@font-face {*/
-/*    font-family: "Proxima Nova";*/
-/*    src: url("../fonts/proximanova-extrabold.otf") format("opentype");*/
-/*    font-weight: 800;*/
-/*    font-display: swap;*/
-/*}*/
-
-/*h1,*/
-/*#ourMission p,*/
-/*#donateButton {*/
-/*    font-family: "Proxima Nova", "Inter", system-ui, sans-serif;*/
-/*}*/
-
 :root {
     --navy: #0b2a5b;
     --dark-navy: #05405e;
-    --cyan: #00d4f5;
+    --cyan: #01cbe1;
     --light-blue: #d3f1fd;
     --card-blue: #eef8fe;
     --text: #1a2a44;
+    --heading-font: "Proxima Nova", "Inter", system-ui, sans-serif;
 }
 
 * {
@@ -39,7 +34,7 @@ body {
     font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
     color: var(--text);
     background: #fff;
-    line-height: 1.5;
+    line-height: 1.6;
 }
 
 img {
@@ -47,106 +42,119 @@ img {
     max-width: 100%;
 }
 
-/* ---------- Navigation / footer (placeholders until you build them) ---------- */
-nav {
-    padding: 16px 32px;
-    border-bottom: 1px solid #e5e9ee;
+h1,
+#donateButton {
+    font-family: var(--heading-font);
 }
 
-footer {
-    background: var(--dark-navy);
-    color: #fff;
-    padding: 24px 32px;
-    text-align: center;
-    font-size: 0.8rem;
+/* ---------- Sections: each one is a full-width band ---------- */
+section {
+    width: 100%;
+    padding: 56px 8%;
 }
 
-/* ---------- Shared section layout ---------- */
-main > div {
-    padding: 48px 8%;
-}
+/* ---------- Nav / footer placeholders ---------- */
+/*nav {*/
+/*    padding: 16px 32px;*/
+/*    border-bottom: 1px solid #e5e9ee;*/
+/*}*/
 
-/* ---------- 1. Our mission: text left, image right ---------- */
+/*footer {*/
+/*    background: var(--dark-navy);*/
+/*    color: #fff;*/
+/*    padding: 24px 32px;*/
+/*    text-align: center;*/
+/*    font-size: 0.8rem;*/
+/*}*/
+
+/* ---------- Section 1: Our mission (text left, image right) ---------- */
 #ourMission {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    column-gap: 48px;
-    align-items: center;
+    gap: 48px;
+    align-items: stretch;           /* text column + image share the same height */
 }
 
-#ourMission h1 {
-    font-size: 1.1rem;
+.missionText h1 {
+    font-family: var(--heading-font);
+    font-size: 2.2rem;
     font-weight: 800;
-    margin-bottom: 40px;
+    line-height: 1.2;
+    color: var(--navy);
 }
 
-#ourMission p {
-    font-size: 1.5rem;
-    font-weight: 800;
-    line-height: 1.25;
-    color: #000;
+.missionText p {
+    padding-top: 25px;
+    font-size: 1.05rem;
+    color: var(--text);
 }
 
-#ourMission img {
+#ourMission .media {
+    min-height: 340px;
+}
+
+#ourMission .media img {
     width: 100%;
+    height: 100%;
+    object-fit: cover;
     border-radius: 24px;
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
 }
 
-/* Image sits in the right column, text in the left */
-#ourMission > div {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-}
-
-/* ---------- 2. Why we care: light blue band, image left, white card right ---------- */
-#whyWeCare {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: auto auto;
-    column-gap: 48px;
-    align-items: center;
+/* ---------- Section 2: Why it matters (light blue band) ---------- */
+#sec2 {
     background: var(--light-blue);
 }
 
-#whyWeCare > div {
-    grid-row: 1 / span 2;
+#whyWeCare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: stretch;           /* white card is as tall as the image */
 }
 
-#whyWeCare img {
+#whyWeCare .media {
+    min-height: 340px;
+}
+
+#whyWeCare .media img {
     width: 100%;
+    height: 100%;
+    object-fit: cover;
     border-radius: 24px;
 }
 
-#whyWeCare h1,
-#whyWeCare p {
-    grid-column: 2;
+.whyCard {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
     background: #fff;
-    padding-inline: 28px;
-}
-
-#whyWeCare h1 {
-    align-self: end;
-    padding-top: 28px;
-    border-radius: 24px 24px 0 0;
-    font-size: 2rem;
+    border-radius: 24px;
+    padding: 40px;
     color: var(--navy);
 }
 
-#whyWeCare p {
-    align-self: start;
-    padding-bottom: 28px;
-    border-radius: 0 0 24px 24px;
-    font-size: 0.95rem;
+.whyCard h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
     color: var(--navy);
 }
 
-/* ---------- 3. The three pillars (wrapped in <div id="pillars">) ---------- */
+.whyCard p {
+    font-size: 1rem;
+    color: var(--navy);
+}
+
+/* ---------- Section 3: the three pillars ---------- */
+#sec3 {
+    padding-block: 72px;
+}
+
 #pillars {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 24px;
-    padding-block: 72px;
 }
 
 #reduce,
@@ -161,8 +169,8 @@ main > div {
 #reduce img,
 #restore img,
 #inspire img {
-    width: 48px;
-    height: 48px;
+    width: 56px;
+    height: 56px;
     object-fit: contain;
     margin: 0 auto 12px;
 }
@@ -170,7 +178,7 @@ main > div {
 #reduce h1,
 #restore h1,
 #inspire h1 {
-    font-size: 1.05rem;
+    font-size: 1.1rem;
     font-weight: 700;
     color: var(--navy);
     margin-bottom: 6px;
@@ -179,19 +187,19 @@ main > div {
 #reduce p,
 #restore p,
 #inspire p {
-    font-size: 0.9rem;
+    font-size: 0.92rem;
     color: var(--navy);
 }
 
-/* ---------- 4. Call to action ---------- */
-#joinUs {
+/* ---------- Section 4: call to action ---------- */
+#sec4 {
     background: var(--light-blue);
-    text-align: left;
-    padding: 56px 8% !important;
+    padding-block: 64px;
 }
 
 #joinUs h1 {
     font-size: 2.6rem;
+    font-weight: 800;
     color: var(--navy);
     margin-bottom: 8px;
 }
@@ -203,15 +211,14 @@ main > div {
 }
 
 #donateButton {
-    text-decoration: none;
     display: inline-block;
+    text-decoration: none;
     background: var(--cyan);
     color: var(--navy);
     font-weight: 700;
     font-size: 1.2rem;
     padding: 18px 40px;
     border-radius: 999px;
-    cursor: pointer;
     transition: transform 0.15s ease;
 }
 
@@ -221,22 +228,24 @@ main > div {
 
 /* ---------- Mobile ---------- */
 @media (max-width: 800px) {
+    section {
+        padding: 40px 6%;
+    }
+
     #ourMission,
     #whyWeCare,
     #pillars {
         grid-template-columns: 1fr;
+        gap: 28px;
     }
 
-    #ourMission > div,
-    #whyWeCare > div,
-    #whyWeCare h1,
-    #whyWeCare p {
-        grid-column: 1;
-        grid-row: auto;
+    #ourMission .media,
+    #whyWeCare .media {
+        min-height: 220px;
     }
 
-    #whyWeCare > div {
-        margin-bottom: 24px;
+    .whyCard {
+        padding: 28px;
     }
 
     #joinUs h1 {
