@@ -1,5 +1,5 @@
 
-<nav x-data="{ open: false }" class="bg-white border-b border-gray-200">
+<nav x-data="{ open: false }" class="bg-white">
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between items-center h-16">
@@ -72,6 +72,8 @@
 
         </div>
     </div>
+
+    <div class="max-w-7xl mx-auto border-t border-gray-200 mt-8 pt-5">
 
     <!-- Responsive Navigation Menu -->
     <div :class="{'block': open, 'hidden': !open}"
