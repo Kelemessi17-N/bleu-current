@@ -1,3 +1,4 @@
+<x-app-layout>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -77,3 +78,5 @@
 {{--<footer>Dit word een footer</footer>--}}
 </body>
 </html>
+
+</x-app-layout>
