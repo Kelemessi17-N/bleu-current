@@ -23,36 +23,6 @@
 
 <body>
 
-    <!-- ============ NAV ============ -->
-    <header class="nav">
-        <div class="container nav__inner">
-            <a href="#" class="logo">
-                <span class="logo__mark">
-                    <img loading="lazy" src="{{ asset('images/logo-circle.svg') }}" alt="" width="32" height="32">
-                    <img loading="lazy" src="{{ asset('images/logo-wave.svg') }}" alt="" width="22.5" height="8.5"
-                        class="logo__wave">
-                </span>
-                <span class="logo__text">BLUE<br>CURRENT</span>
-            </a>
-
-            <nav class="nav__links">
-                <a href="#">Home</a>
-                <a href="#">About us</a>
-                <a href="#">Donation rankings</a>
-                <a href="#">Donate</a>
-            </nav>
-
-            <div class="nav__actions">
-                <a href="#" class="btn btn--primary">Help clean the ocean</a>
-                <a href="#" class="btn btn--outline btn--profile">
-                    <span class="sk-wrap sk sk--circle"><img loading="lazy" src="{{ asset('images/avatar-chicken-sm.svg') }}" alt="" width="20" height="20"
-                        class="btn__avatar"></span>
-                    Profile
-                </a>
-            </div>
-        </div>
-    </header>
-
     <main class="container" aria-busy="true">
 
         <!-- ============ PROFILE HEADER ============ -->
@@ -138,30 +108,6 @@
         </section>
 
     </main>
-
-    <!-- ============ FOOTER ============ -->
-    <footer class="footer">
-        <div class="container footer__inner">
-            <div class="footer__brand">
-                <span class="logo__mark">
-                    <img src="{{ asset('images/logo-circle-sm.svg') }}" alt="" width="28"
-                        height="28">
-                    <img src="{{ asset('images/logo-wave-sm.svg') }}" alt="" width="20.2" height="7.2"
-                        class="logo__wave">
-                </span>
-                <span>Funding a cleaner ocean, together.</span>
-            </div>
-
-            <nav class="footer__links">
-                <a href="#">About Blue Current</a>
-                <a href="#">Contact</a>
-                <a href="#">Privacy</a>
-                <span class="footer__copy">&copy; {{ date('Y') }} Blue-Current</span>
-            </nav>
-        </div>
-        <p class="container footer__note">Company names and figures shown are illustrative. All amounts in euros.</p>
-    </footer>
-
 </body>
 
 </html>
