@@ -7,220 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   {{-- This is pure for the demo, obviously will be organized and dnymically after.  --}}
-<style>
-    /* ============ TOKENS ============ */
-:root {
-  --brand: #3BB8D0;
-  --brand-dark: #1C8FA6;
-  --text: #111111;
-  --text-muted: #8A8A8A;
-  --text-soft: #555555;
-  --border: #EAEAEA;
-  --divider: #F2F2F2;
-  --surface: #F2F2F2;
-  --radius: 12px;
-  --container: 880px;
-}
-
-* { box-sizing: border-box; margin: 0; padding: 0; }
-
-body {
-  font-family: "Inter", Helvetica, Arial, sans-serif;
-  color: var(--text);
-  background: #FFFFFF;
-  -webkit-font-smoothing: antialiased;
-}
-
-a { color: inherit; text-decoration: none; }
-ul { list-style: none; }
-
-.container {
-  max-width: var(--container);
-  margin: 0 auto;
-  padding: 0 20px;
-}
-
-/* ============ BUTTONS ============ */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 36px;
-  padding: 0 16px;
-  border-radius: 999px;
-  font-size: 14px;
-  font-weight: 500;
-  white-space: nowrap;
-  transition: background .15s, border-color .15s;
-}
-.btn--primary { background: var(--brand); color: #fff; font-weight: 600; }
-.btn--primary:hover { background: var(--brand-dark); }
-.btn--outline { border: 1px solid #E5E5E5; }
-.btn--outline:hover { border-color: #CFCFCF; }
-.btn--profile { padding-left: 8px; }
-.btn__avatar { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; }
-
-.link { color: var(--brand); font-size: 14px; font-weight: 500; }
-.link:hover { color: var(--brand-dark); }
-
-/* ============ LOGO ============ */
-.logo { display: flex; align-items: center; gap: 8px; }
-.logo__mark {
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-}
-.logo__mark > img { grid-area: 1 / 1; }
-.logo__wave { transform: translateY(2px); }
-.logo__text { font-size: 11px; font-weight: 700; line-height: 1.2; letter-spacing: .5px; }
-
-/* ============ NAV ============ */
-.nav { border-bottom: 1px solid #F0F0F0; }
-.nav__inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 80px;
-  gap: 24px;
-}
-.nav__links { display: flex; gap: 24px; font-size: 14px; color: var(--text-soft); }
-.nav__links a:hover { color: var(--text); }
-.nav__actions { display: flex; gap: 12px; }
-
-/* ============ PROFILE ============ */
-.profile {
-  display: flex;
-  align-items: flex-start;
-  gap: 32px;
-  padding: 60px 0 40px;
-}
-.profile__avatar {
-  width: 120px;
-  height: 120px;
-  border-radius: 50%;
-  object-fit: cover;
-  background: #EAF6FF;
-  flex-shrink: 0;
-}
-.profile__info { flex: 1; padding-top: 12px; }
-.profile__name { font-size: 32px; font-weight: 600; line-height: 1.2; }
-.profile__meta { margin-top: 6px; font-size: 14px; color: var(--text-muted); }
-.profile__action { margin-top: 12px; height: 40px; padding: 0 20px; }
-
-.badges { display: flex; align-items: center; gap: 4px; margin-top: 16px; }
-.badge img { display: block; width: 26px; height: 26px; }
-.badge--more {
-  width: auto;
-  height: 24px;
-  padding: 0 10px;
-  display: grid;
-  place-items: center;
-  background: var(--surface);
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--text-soft);
-}
-
-.company__avatar {
-  display: grid;
-  place-items: center;
-  background: var(--brand);
-  color: #fff;
-  font-size: 40px;
-  font-weight: 700;
-  letter-spacing: 1px;
-}
-
-/* ============ STATS ============ */
-.stats {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-}
-.stat {
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 24px;
-}
-.stat__label {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: .8px;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-.stat__value { margin-top: 10px; font-size: 24px; font-weight: 600; }
-
-/* ============ CHALLENGES ============ */
-.challenges { padding: 56px 0 96px; }
-.section-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  margin-bottom: 24px;
-}
-.section-head h2 { font-size: 18px; font-weight: 600; }
-
-.table { width: 100%; border-collapse: collapse; font-size: 14px; }
-.table th {
-  padding-bottom: 12px;
-  border-bottom: 1px solid #E5E5E5;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: .8px;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  text-align: left;
-}
-.table td {
-  padding: 16px 0;
-  border-bottom: 1px solid var(--divider);
-  vertical-align: top; /* long names become wrapped. */
-}
-.table tbody tr:last-child td { border-bottom: none; }
-.table td:first-child { padding-right: 24px; }
-
-.col-date { width: 25%; color: var(--text-muted); white-space: nowrap; }
-.col-amount { width: 140px; text-align: right !important; font-weight: 500; white-space: nowrap; }
-th.col-date { color: var(--text-muted); }
-th.col-amount { font-weight: 600; }
-
-/* ============ FOOTER ============ */
-.footer { border-top: 1px solid #F0F0F0; padding: 32px 0 28px; }
-.footer__inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  font-size: 13px;
-}
-.footer__brand { display: flex; align-items: center; gap: 10px; color: var(--text-muted); }
-.footer__links { display: flex; align-items: center; gap: 24px; color: var(--text-soft); }
-.footer__links a:hover { color: var(--text); }
-.footer__copy { color: var(--text-muted); }
-.footer__note { margin-top: 40px; font-size: 12px; color: #A3A3A3; }
-
-/* ============ RESPONSIVE ============ */
-@media (max-width: 900px) {
-  .nav__links { display: none; }
-  .stats { grid-template-columns: repeat(2, 1fr); }
-}
-
-@media (max-width: 600px) {
-  .nav__actions .btn--primary { display: none; }
-  .profile { flex-direction: column; align-items: center; text-align: center; gap: 16px; padding-top: 40px; }
-  .profile__info { padding-top: 0; }
-  .badges { justify-content: center; }
-  .profile__action { margin-top: 0; }
-  .stat { padding: 18px; }
-  .stat__value { font-size: 20px; }
-  .col-date { display: none; }
-  .footer__inner { flex-direction: column; align-items: flex-start; }
-  .footer__links { flex-wrap: wrap; gap: 16px; }
-}
-
-</style>
+  <x-profile-styles />
 
 <x-skeleton />
 </head>
@@ -248,7 +35,7 @@ th.col-amount { font-weight: 600; }
         <a href="#" class="btn btn--primary">Help clean the ocean</a>
         <a href="#" class="btn btn--outline btn--profile">
           {{-- business image should be dynamic. --}}
-          <span class="sk-wrap sk sk--circle"><img loading="lazy" src="{{ asset('images/avatar-chicken-sm.svg') }}" alt="" width="20" height="20" class="btn__avatar"></span>
+          <span class="sk-wrap sk sk--circle"><img loading="lazy" src="{{ asset('images/avatar-oceanic-coffee.png') }}" alt="" width="20" height="20" class="btn__avatar"></span>
           Profile
         </a>
       </div>
@@ -259,87 +46,106 @@ th.col-amount { font-weight: 600; }
 
     <!-- ============ COMPANY HEADER ============ -->
     <section class="profile">
-      <div class="profile__avatar company__avatar sk sk--circle" aria-hidden="true">OC</div>
+      {{-- dynamic. company profile picture --}}
+      <span class="sk-wrap sk sk--circle"><img loading="lazy" src="{{ asset('images/avatar-oceanic-coffee.png') }}" alt="Profile picture of Oceanic Coffee Co." width="120" height="120" class="profile__avatar"></span>
 
       <div class="profile__info">
-        {{-- dynamic. name --}}
-        <h1 class="profile__name sk">Oceanic Coffee Co.</h1>
+        <div class="profile__title">
+          {{-- dynamic. name --}}
+          <h1 class="profile__name sk">Oceanic Coffee Co.</h1>
+          {{-- dynamic. only show when the business is a verified partner --}}
+          <span class="verified sk sk--pill">
+            <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="7" fill="#01CBE1"/><path d="M4 7.2l2 2 4-4.2" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Verified partner
+          </span>
+        </div>
         {{-- dynamic. other info from the business --}}
-        <p class="profile__meta sk">Business partner since January 2025 · Business number 12345678</p>
+        <p class="profile__meta sk">Coffee &amp; hospitality · Amsterdam · Partner since January 2025</p>
 
-
-        {{-- dynamic. see which badges user has achieved if more than 4 completed show the remaining completed in a circle. --}}
+        {{-- dynamic. see which badges the business has achieved; if more than 4 completed show the remaining count in a pill. --}}
         <ul class="badges">
           <li class="badge sk sk--circle" title="First donation"><img loading="lazy" src="{{ asset('images/badges/badge-1.png') }}" alt="First donation" width="26" height="26"></li>
           <li class="badge sk sk--circle" title="Holiday donor"><img loading="lazy" src="{{ asset('images/badges/badge-2.png') }}" alt="Holiday donor" width="26" height="26"></li>
           <li class="badge sk sk--circle" title="Recycler"><img loading="lazy" src="{{ asset('images/badges/badge-3.png') }}" alt="Recycler" width="26" height="26"></li>
           <li class="badge sk sk--circle" title="Top 50"><img loading="lazy" src="{{ asset('images/badges/badge-4.png') }}" alt="Top 50" width="26" height="26"></li>
-          <li class="badge badge--more sk sk--pill">+5</li>
+          <li class="badge badge--more sk sk--pill">+14</li>
         </ul>
       </div>
 
-      <a href="#" class="btn btn--outline profile__action sk sk--pill">Manage subscription</a>
+      <a href="#" class="btn btn--outline profile__action sk sk--pill">Manage partnership</a>
     </section>
 
     <!-- ============ STATS. ALL DYNAMIC ============ -->
     <section class="stats">
-      <div class="stat">
+      <div class="stat stat--highlight">
         <p class="stat__label">Total donated</p>
-        <p class="stat__value sk">€ 48.750,00</p>
+        <p class="stat__value sk">€ 48.500,00</p>
       </div>
       <div class="stat">
-        <p class="stat__label">Monthly pledge</p>
-        <p class="stat__value sk">€ 2.500,00</p>
+        <p class="stat__label">This month</p>
+        <p class="stat__value sk">€ 2.150,00</p>
       </div>
       <div class="stat">
-        <p class="stat__label">Plastic removed</p>
-        <p class="stat__value sk">9.750 kg</p>
+        <p class="stat__label">Challenges completed</p>
+        <p class="stat__value sk">8</p>
       </div>
       <div class="stat">
-        <p class="stat__label">Partner ranking</p>
-        <p class="stat__value sk">#7</p>
+        <p class="stat__label">Company ranking</p>
+        <p class="stat__value sk">#5</p>
       </div>
     </section>
 
-    <!-- ============ DONATIONS DYNAMIC. ============ -->
-    <section class="challenges">
-      <div class="section-head">
-        <h2>Recent company donations</h2>
-        <a href="#" class="link">View all</a>
+    <!-- ============ YEAR GOAL. DYNAMIC ============ -->
+    <section class="goal">
+      <div class="goal__head">
+        <h2 class="goal__title">{{ date('Y') }} donation goal</h2>
+        <p class="goal__amount sk">€ 48.500 <span>of € 60.000 · 81%</span></p>
       </div>
-
-      <table class="table">
-        <thead>
-          <tr>
-            <th>Project</th>
-            <th class="col-date">Date</th>
-            <th class="col-amount">Donated</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><span class="sk">Monthly partner pledge</span></td>
-            <td class="col-date"><span class="sk">1 December 2026</span></td>
-            <td class="col-amount"><span class="sk">€ 2.500,00</span></td>
-          </tr>
-          <tr>
-            <td><span class="sk">Beach cleanup Scheveningen</span></td>
-            <td class="col-date"><span class="sk">14 November 2026</span></td>
-            <td class="col-amount"><span class="sk">€ 5.000,00</span></td>
-          </tr>
-          <tr>
-            <td><span class="sk">Employee matching campaign</span></td>
-            <td class="col-date"><span class="sk">3 November 2026</span></td>
-            <td class="col-amount"><span class="sk">€ 1.250,00</span></td>
-          </tr>
-          <tr>
-            <td><span class="sk">Monthly partner pledge</span></td>
-            <td class="col-date"><span class="sk">1 November 2026</span></td>
-            <td class="col-amount"><span class="sk">€ 2.500,00</span></td>
-          </tr>
-        </tbody>
-      </table>
+      {{-- dynamic. width = donated / goal --}}
+      <div class="goal__bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="81" aria-label="Donation goal progress">
+        <div class="goal__fill" style="width: 81%"></div>
+      </div>
     </section>
+
+    <div class="challenges">
+
+
+      <!-- ============ COMPANY CHALLENGES. DYNAMIC ============ -->
+      <section>
+        <div class="section-head">
+          <h2>Company challenges</h2>
+          <a href="#" class="link">View all</a>
+        </div>
+
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Challenge</th>
+              <th class="col-amount">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="sk">Donate € 10.000 in one month</span></td>
+              <td class="col-amount"><span class="status--done sk">Completed</span></td>
+            </tr>
+            <tr>
+              <td><span class="sk">Sponsor a beach cleanup</span></td>
+              <td class="col-amount"><span class="status--done sk">Completed</span></td>
+            </tr>
+            <tr>
+              <td><span class="sk">Donate every month in {{ date('Y') }}</span></td>
+              <td class="col-amount"><span class="sk">11/12</span></td>
+            </tr>
+            <tr>
+              <td><span class="sk">Reach € 50.000 donated</span></td>
+              <td class="col-amount"><span class="sk">97%</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+    </div>
 
   </main>
 
@@ -358,7 +164,7 @@ th.col-amount { font-weight: 600; }
         <a href="#">About Blue Current</a>
         <a href="#">Contact</a>
         <a href="#">Privacy</a>
-        <span class="footer__copy">&copy; {{ date('Y') }} Your Company</span>
+        <span class="footer__copy">&copy; {{ date('Y') }} Blue-Current</span>
 
       </nav>
     </div>
