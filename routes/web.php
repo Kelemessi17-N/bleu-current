@@ -1,8 +1,9 @@
+
 <?php
 
-use App\Http\Controllers\PartnerController;
+use App\Http\Controllers\DonationController;
 use App\Http\Controllers\ProfileController;
-
+use App\Http\Controllers\PartnerController;
 use Illuminate\Support\Facades\Route;
 
 // Homepage
@@ -23,11 +24,8 @@ Route::get('/ourMission', function () {
 
 // Donate
 
-Route::get('/donate', function () {
-
-    return view('donate');
-
-})->name('Donate');
+Route::get('/donate', [DonationController::class, 'index'])->name('donations.index');
+Route::post('/donate', [DonationController::class, 'store'])->name('donations.store');
 
 // Profile routes
 

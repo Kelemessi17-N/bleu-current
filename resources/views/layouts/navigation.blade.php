@@ -34,7 +34,7 @@
                         {{ __('Our Partners') }}
                     </x-nav-link>
 
-                    <x-nav-link :href="route('Donate')" :active="request()->routeIs('Donate')">
+                    <x-nav-link :href="route('donations.index')" :active="request()->routeIs('donations.index')">
 
                         {{ __('Donate') }}
                     </x-nav-link>
@@ -129,7 +129,7 @@
                     {{ __('Rankings') }}
                 </x-responsive-nav-link>
 
-                <x-responsive-nav-link :href="route('Donate')" :active="request()->routeIs('Donate')">
+                <x-responsive-nav-link :href="route('donations.index')" :active="request()->routeIs('donations.index')">
 
                     {{ __('Donate') }}
                 </x-responsive-nav-link>
