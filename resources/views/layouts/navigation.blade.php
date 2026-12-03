@@ -31,12 +31,16 @@
 
                     <x-nav-link href="#" :active="false">
 
-                        {{ __('Rankings') }}
+                        {{ __('Our Partners') }}
                     </x-nav-link>
 
-                    <x-nav-link :href="route('Donate')" :active="request()->routeIs('Donate')">
+                    <x-nav-link :href="route('donations.index')" :active="request()->routeIs('donations.index')">
 
                         {{ __('Donate') }}
+                    </x-nav-link>
+
+                    <x-nav-link :href="route('partner.index')" :active="request()->routeIs('partner.index')">
+                        {{ __('Partner') }}
                     </x-nav-link>
 
                 </div>
@@ -46,18 +50,38 @@
             <div class="hidden sm:flex items-center space-x-4">
 
                 <a href="#"
-
-                   class="inline-flex items-center px-5 py-2 rounded-full bg-[#01CBE1] text-white text-sm font-semibold hover:bg-[#5bb5fa] transition duration-200">
-
+                   class="inline-flex items-center px-5 py-2 rounded-full bg-[#75c3ff] text-white text-sm font-semibold hover:bg-[#5bb5fa] transition duration-200">
                     {{ __('Help clean the ocean') }}
                 </a>
 
-                <a href="#"
+                @guest
+                    <a href="{{ route('register') }}"
+                       class="inline-flex items-center px-5 py-2 rounded-full bg-[#75c3ff] text-white text-sm font-semibold hover:bg-[#5bb5fa] transition duration-200">
+                        {{ __('Register') }}
+                    </a>
 
-                   class="inline-flex items-center px-5 py-2 rounded-full bg-[#01CBE1] text-white text-sm font-semibold hover:bg-[#5bb5fa] transition duration-200">
+                    <a href="{{ route('login') }}"
+                       class="inline-flex items-center px-5 py-2 rounded-full bg-[#75c3ff] text-white text-sm font-semibold hover:bg-[#5bb5fa] transition duration-200">
+                        {{ __('Login') }}
+                    </a>
 
-                    {{ __('Login') }}
-                </a>
+                @endguest
+
+                @auth
+                    <a href="{{ route('profile.edit') }}"
+                       class="inline-flex items-center px-5 py-2 rounded-full bg-[#75c3ff] text-white text-sm font-semibold hover:bg-[#5bb5fa] transition duration-200">
+                        {{ __('Profile') }}
+                    </a>
+
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+
+                        <button type="submit"
+                                class="inline-flex items-center px-5 py-2 rounded-full bg-gray-200 text-gray-700 text-sm font-semibold hover:bg-gray-300 transition duration-200">
+                            {{ __('Logout') }}
+                        </button>
+                    </form>
+                @endauth
 
             </div>
 
@@ -125,7 +149,7 @@
                     {{ __('Rankings') }}
                 </x-responsive-nav-link>
 
-                <x-responsive-nav-link :href="route('Donate')" :active="request()->routeIs('Donate')">
+                <x-responsive-nav-link :href="route('donations.index')" :active="request()->routeIs('donations.index')">
 
                     {{ __('Donate') }}
                 </x-responsive-nav-link>
