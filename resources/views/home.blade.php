@@ -5,7 +5,6 @@
 
 <x-app-layout>
 
-
     <main>
 
         <div class="intro-container">
@@ -126,7 +125,6 @@
             </div>
         </div>
     </main>
-    </body >
 
 
 </x-app-layout>
