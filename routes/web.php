@@ -7,11 +7,11 @@ use Illuminate\Support\Facades\Route;
 
 // Homepage
 
-Route::get('/', function () {
+Route::get('/home', function () {
 
     return view('home');
 
-})->name('Home');
+})->name('home');
 
 // Our Mission
 
